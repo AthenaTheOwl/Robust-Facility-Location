@@ -125,6 +125,7 @@ def compute_statistics(results: SimulationResults) -> dict[str, dict]:
 
 def _cvar(costs: np.ndarray, alpha: float = 0.95) -> float:
     """Conditional Value at Risk: average cost in the worst (1-alpha) fraction."""
-    threshold = np.percentile(costs, alpha * 100)
-    tail = costs[costs >= threshold]
-    return float(np.mean(tail)) if len(tail) > 0 else float(threshold)
+    cutoff = np.quantile(costs, alpha, method="inverted_cdf")
+    # The tail starts at the cutoff. Only the cost above it needs adding,
+    # so ties at the cutoff cannot enlarge the tail beyond its stated mass.
+    return float(cutoff + np.maximum(costs - cutoff, 0).mean() / (1 - alpha))

@@ -113,7 +113,8 @@ if results is not None:
     st.subheader("Summary Statistics")
     st.caption(
         "Each simulation keeps facility openings fixed and re-optimizes flows after demand is realized. "
-        "This isolates the strategic value of each location design."
+        "CVaR averages the most expensive 5% of draws, including unmet-demand penalties. "
+        "With 50 draws, it counts the two most expensive and half the third."
     )
     stats = compute_statistics(results)
 
