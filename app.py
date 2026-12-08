@@ -7,16 +7,11 @@ optimization protects facility location decisions against demand uncertainty.
 
 import streamlit as st
 
-st.set_page_config(
-    page_title="Robust Facility Location Explorer",
-    page_icon="🏭",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
+from reports.port_import_stress import render_report
 
-st.title("Robust Facility Location Explorer")
+port_report = st.cache_data(show_spinner=False)(render_report)
 
-st.markdown("""
+GUIDE = """
 ### Why Robust Optimization?
 
 When a firm decides where to build warehouses, factories, or service centers, it faces a
@@ -43,11 +38,26 @@ Navigate through the pages in the sidebar:
 4. **Advanced Models** — Explore ellipsoidal and adaptive approaches
 5. **Comparison** — See all solutions side-by-side
 6. **Monte Carlo** — Stress-test with thousands of random demand scenarios
-""")
+"""
 
-st.sidebar.markdown("---")
-st.sidebar.markdown(
-    "Built with [Streamlit](https://streamlit.io), "
-    "[PuLP](https://coin-or.github.io/pulp/), and "
-    "[CVXPY](https://www.cvxpy.org/)"
-)
+
+def render_home():
+    st.set_page_config(
+        page_title="Robust Facility Location Explorer",
+        page_icon="🏭",
+        layout="wide",
+        initial_sidebar_state="expanded",
+    )
+    st.title("Robust Facility Location Explorer")
+    st.markdown(port_report())
+    st.markdown(GUIDE)
+    st.sidebar.markdown("---")
+    st.sidebar.markdown(
+        "Built with [Streamlit](https://streamlit.io), "
+        "[PuLP](https://coin-or.github.io/pulp/), and "
+        "[CVXPY](https://www.cvxpy.org/)"
+    )
+
+
+if __name__ == "__main__":
+    render_home()

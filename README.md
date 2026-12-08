@@ -2,6 +2,12 @@
 
 A warehouse plan is cheap until demand moves. This app lets the forecast lie a little, then a lot, and asks which facilities still earn their rent.
 
+## How much room did two warehouses leave?
+
+The Port of Los Angeles handled 538,619.65 TEUs of loaded imports in October 2026, up 25.47% from October 2025. Suppose every customer in the teaching network sees the same increase. The nominal plan has two warehouses and room for just 3.99% growth. It leaves 6.51 of 38.02 model units unserved. The three-site robust plan serves all 38.02. At the original demand the two plans cost 19.31 and 22.75 model dollars respectively, with deliveries re-optimized in both. [2025 port records](https://portoflosangeles.org/Business/statistics/Container-Statistics/Historical-TEU-Statistics-2025) · [2026 port records](https://portoflosangeles.org/Business/statistics/Container-Statistics/Historical-TEU-Statistics-2026)
+
+The dashboard opens with the comparison. Run `python -m reports.port_import_stress` to reproduce it offline. Both plans choose among the same eight fictional sites at seed 42 before demand moves. The port measured throughput in twenty-foot equivalent units. The customer's exposure to that change, the warehouse capacities and the costs are assumptions of the exercise.
+
 ## What it does
 
 This Streamlit app explores facility-location decisions under uncertain demand. You configure a synthetic network, solve it four ways, and stress-test each solution with Monte Carlo scenarios.
